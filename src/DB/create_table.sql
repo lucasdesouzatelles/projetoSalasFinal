@@ -1,0 +1,37 @@
+CREATE TABLE admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE professor (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    materia VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE turma (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    identificacao VARCHAR(50) NOT NULL UNIQUE,
+    alunos VARCHAR(90)
+);
+
+CREATE TABLE sala (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    identificacao VARCHAR(50) NOT NULL UNIQUE 
+);
+
+CREATE TABLE agendamento (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sala_id INT NOT NULL,
+    professor_id INT NOT NULL,
+    turma_id INT NOT NULL,
+    admin_id INT, 
+    horario_inicio DATETIME NOT NULL,
+    horario_fim DATETIME NOT NULL,
+    status VARCHAR(20) DEFAULT 'PENDENTE', 
+    FOREIGN KEY (sala_id) REFERENCES sala(id) ON DELETE CASCADE,
+    FOREIGN KEY (professor_id) REFERENCES professor(id) ON DELETE CASCADE,
+    FOREIGN KEY (turma_id) REFERENCES turma(id) ON DELETE CASCADE,
+    FOREIGN KEY (admin_id) REFERENCES admin(id) ON DELETE SET NULL
+);

@@ -1,0 +1,133 @@
+### Configurações Globais (Variáveis)
+@baseUrl = http://localhost:3000/api
+
+
+
+# TESTE professor
+
+
+### odos os professores
+
+GET {{baseUrl}}/professores
+Content-Type: application/json
+
+###
+
+### Professor por ID
+
+GET {{baseUrl}}/professores/1
+Content-Type: application/json
+
+###
+
+### Cadastrar  professor
+POST {{baseUrl}}/professores
+Content-Type: application/json
+
+{
+    "nome": "Ada Lovelace",
+    "email": "ada.lovelace@escola.com",
+    "materia": "Programação Orientada a Objetos"
+}
+
+
+
+# TESTES AGENDAMENTO
+
+
+### Criar Agendamento 
+# Reserva o Laboratório (sala_id: 1) para o turno da MANHÃ
+POST {{baseUrl}}/agendamentos
+Content-Type: application/json
+
+{
+  "sala_id": 1,
+  "professor_id": 1,
+  "turma_id": 1,
+  "admin_id": 1,
+  "data": "2026-06-15",
+  "turno": "MANHA"
+}
+
+###
+
+### agendamento duplicado tste
+
+POST {{baseUrl}}/agendamentos
+Content-Type: application/json
+
+{
+  "sala_id": 1,
+  "professor_id": 2,
+  "turma_id": 2,
+  "admin_id": 1,
+  "data": "2026-06-15",
+  "turno": "MANHA"
+}
+
+###
+
+### teste outro turno
+
+POST {{baseUrl}}/agendamentos
+Content-Type: application/json
+
+{
+  "sala_id": 1,
+  "professor_id": 2,
+  "turma_id": 2,
+  "admin_id": 1,
+  "data": "2026-06-15",
+  "turno": "TARDE"
+}
+
+###
+
+### listar agendamento
+
+GET {{baseUrl}}/agendamentos
+Content-Type: application/json
+
+# TESTES SALA
+
+### Todas as salas
+GET {{baseUrl}}/salas
+Content-Type: application/json
+
+###
+
+### Sala por ID
+GET {{baseUrl}}/salas/1
+Content-Type: application/json
+
+###
+
+### Cadastrar nova sala
+POST {{baseUrl}}/salas
+Content-Type: application/json
+
+{
+    "identificacao": "Laboratório de Química 02"
+}
+
+# TESTES TURMA
+
+### Todas as turmas
+GET {{baseUrl}}/turmas
+Content-Type: application/json
+
+###
+
+### Turma por ID
+GET {{baseUrl}}/turmas/1
+Content-Type: application/json
+
+###
+
+### Cadastrar nova turma
+POST {{baseUrl}}/turmas
+Content-Type: application/json
+
+{
+    "identificacao": "14 D"
+}
