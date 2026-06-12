@@ -131,3 +131,25 @@ Content-Type: application/json
 {
     "identificacao": "14 D"
 }
+
+# TESTES ADMIN
+
+### Todos os administradores
+GET {{baseUrl}}/admins
+Content-Type: application/json
+
+###
+
+### Administrador por ID
+GET {{baseUrl}}/admins/1
+Content-Type: application/json
+
+###
+
+### Cadastrar novo administrador
+POST {{baseUrl}}/admins
+Content-Type: application/json
+
+{
+    "nome": "Coordenadora Grace"
+}
