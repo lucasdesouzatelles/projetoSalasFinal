@@ -1,53 +1,41 @@
 const AgendamentoModel = require('../models/agendamentoModel');
 const AgendamentoService = {
-
     
-    reservarSala: async (dados) => {
-    const { sala_id, professor_id, turma_id, admin_id, data, turno } = dados;
-        if (!sala_id || !professor_id || !turma_id || !data || !turno) {
-            throw new Error('Campos obrigatórios ausentes: sala_id, professor_id, turma_id, data, turno.');
+    listarAgendamentos: async () => {
+        return await AgendamentoModel.getAll();
+    },
+    buscarPorId: async (id) => {
+        const agendamento = await AgendamentoModel.getById(id);
+        if (!agendamento) {
+            throw new Error('Agendamento não encontrado.');
         }
+        return agendamento;
+    },
+    criarAgendamento: async (dados) => {
+        const { sala_id, professor_id, turma_id, admin_id, horario_inicio, horario_fim } = dados;
+        if (!sala_id || !professor_id || !turma_id || !horario_inicio || !horario_fim) {
+            throw new Error('Todos os campos obrigatórios devem ser preenchidos.');
+        }
+        if (new Date(horario_inicio) >= new Date(horario_fim)) {
+            throw new Error('O horário de fim deve ser posterior ao horário de início.');
+        }
+        const temConflito = await AgendamentoModel.verificarConflito(sala_id, horario_inicio, horario_fim);
+        if (temConflito) {
+            throw new Error('Esta sala já está reservada para o horário selecionado.');
+        }
+        const adminIdFinal = admin_id || 1;
+        const statusInicial = 'PENDENTE';
 
-        let horaInicio, horaFim;
-        switch (turno.toUpperCase()) {
-            case 'MANHA':
-                horaInicio = '07:30:00';
-                horaFim = '11:45:00';
-                break;
-            case 'TARDE':
-                horaInicio = '13:30:00';
-                horaFim = '17:45:00';
-                break;
-            case 'NOITE':
-                horaInicio = '18:30:00';
-                horaFim = '22:15:00';
-                break;
-            default:
-                throw new Error('Turno inválido. Escolha entre: MANHA, TARDE ou NOITE.');
-        }
-        const horario_inicio = `${data} ${horaInicio}`;
-        const horario_fim = `${data} ${horaFim}`;
-
-        const existeConflito = await AgendamentoModel.verificarConflito(sala_id, horario_inicio, horario_fim);
-        if (existeConflito) {
-            throw new Error('Esta sala já está reservada por outro professor neste mesmo horário.');
-        }
-        const statusInicial = 'APROVADO'; 
         return await AgendamentoModel.create(
             sala_id,
             professor_id,
             turma_id,
-            admin_id || 1, 
+            adminIdFinal,
             horario_inicio,
             horario_fim,
             statusInicial
         );
-    },
-    listarAgendamentos: async () => {
-        return await AgendamentoModel.listarComDetalhes();
     }
 };
-
-
 
 module.exports = AgendamentoService;
