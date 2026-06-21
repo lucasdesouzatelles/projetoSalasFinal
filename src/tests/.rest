@@ -1,26 +1,21 @@
 ### Configurações Globais (Variáveis)
 @baseUrl = http://localhost:3000/api
 
+# TESTE DO PROFESSOR
 
-
-# TESTE professor
-
-
-### odos os professores
-
+### Todos os Professores
 GET {{baseUrl}}/professores
 Content-Type: application/json
 
 ###
 
 ### Professor por ID
-
 GET {{baseUrl}}/professores/1
 Content-Type: application/json
 
 ###
 
-### Cadastrar  professor
+### Cadastrar  Professor
 POST {{baseUrl}}/professores
 Content-Type: application/json
 
@@ -31,8 +26,7 @@ Content-Type: application/json
 }
 
 
-
-# TESTES AGENDAMENTO
+# TESTES DE AGENDAMENTO
 
 
 ### Criar Agendamento 
@@ -51,7 +45,7 @@ Content-Type: application/json
 
 ###
 
-### agendamento duplicado tste
+### Teste do Agendamento Duplicado
 
 POST {{baseUrl}}/agendamentos
 Content-Type: application/json
@@ -67,7 +61,7 @@ Content-Type: application/json
 
 ###
 
-### teste outro turno
+### Teste de Outro Turno
 
 POST {{baseUrl}}/agendamentos
 Content-Type: application/json
@@ -83,14 +77,14 @@ Content-Type: application/json
 
 ###
 
-### listar agendamento
+### Listar os Agendamentos
 
 GET {{baseUrl}}/agendamentos
 Content-Type: application/json
 
 # TESTES SALA
 
-### Todas as salas
+### Todas as Salas
 GET {{baseUrl}}/salas
 Content-Type: application/json
 
@@ -102,7 +96,7 @@ Content-Type: application/json
 
 ###
 
-### Cadastrar nova sala
+### Cadastrar Nova Sala
 POST {{baseUrl}}/salas
 Content-Type: application/json
 
@@ -110,9 +104,9 @@ Content-Type: application/json
     "identificacao": "Laboratório de Química 02"
 }
 
-# TESTES TURMA
+# TESTES DE TURMA
 
-### Todas as turmas
+### Todas as Turmas
 GET {{baseUrl}}/turmas
 Content-Type: application/json
 
@@ -124,7 +118,7 @@ Content-Type: application/json
 
 ###
 
-### Cadastrar nova turma
+### Cadastrar Nova Turma
 POST {{baseUrl}}/turmas
 Content-Type: application/json
 
@@ -132,9 +126,9 @@ Content-Type: application/json
     "identificacao": "14 D"
 }
 
-# TESTES ADMIN
+# TESTES DO ADMIN
 
-### Todos os administradores
+### Todos os Administradores
 GET {{baseUrl}}/admins
 Content-Type: application/json
 
@@ -146,7 +140,7 @@ Content-Type: application/json
 
 ###
 
-### Cadastrar novo administrador
+### Cadastrar Novo Administrador
 POST {{baseUrl}}/admins
 Content-Type: application/json
 
