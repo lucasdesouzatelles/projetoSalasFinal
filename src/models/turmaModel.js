@@ -1,22 +1,31 @@
 const db = require('../config/database');
 
 const TurmaModel = {
+    // 1. Listar todas as turmas
     getAll: async () => {
-        const result = await db.query('SELECT * FROM turma ORDER BY identificacao ASC');
-        return result.rows;
+        const [rows] = await db.query('SELECT * FROM turma');
+        return rows;
     },
 
+    // 2. Buscar turma por ID
     getById: async (id) => {
-        const result = await db.query('SELECT * FROM turma WHERE id = $1', [id]);
-        return result.rows[0];
+        const [rows] = await db.query('SELECT * FROM turma WHERE id = ?', [id]);
+        return rows[0] || null;
     },
 
-    create: async (identificacao) => {
-        const result = await db.query(
-            'INSERT INTO turma (identificacao) VALUES ($1) RETURNING *',
-            [identificacao]
-        );
-        return result.rows[0];
+    // 3. Cadastrar uma nova turma (Corrigido sem RETURNING *)
+    create: async (identificacao, alunos) => {
+        const query = 'INSERT INTO turma (identificacao, alunos) VALUES (?, ?)';
+        
+        // Executa a inserção dos dados da turma
+        const [result] = await db.query(query, [identificacao, alunos]);
+
+        // Captura o ID gerado automaticamente (AUTO_INCREMENT)
+        const novoId = result.insertId;
+
+        // Busca a turma criada para retornar o objeto estruturado de volta ao cliente
+        const [rows] = await db.query('SELECT * FROM turma WHERE id = ?', [novoId]);
+        return rows[0];
     }
 };
 

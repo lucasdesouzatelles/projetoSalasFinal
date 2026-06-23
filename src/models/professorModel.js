@@ -1,19 +1,35 @@
-const db = require('../config/database');
+const db = require('../config/database'); 
+
 const ProfessorModel = {
     getAll: async () => {
-        const result = await db.query('SELECT * FROM professor ORDER BY id ASC');
-        return result.rows;
+        const query = 'SELECT * FROM professor';
+        const resultado = await db.query(query);
+        
+        if (Array.isArray(resultado[0])) return resultado[0];
+        if (resultado.rows) return resultado.rows;
+        return resultado;
     },
+
     getById: async (id) => {
-        const result = await db.query('SELECT * FROM professor WHERE id = $1', [id]);
-        return result.rows[0];
+        const query = 'SELECT * FROM professor WHERE id = ?';
+        const resultado = await db.query(query, [id]);
+        
+        if (Array.isArray(resultado[0])) return resultado[0][0];
+        if (resultado.rows) return resultado.rows[0];
+        return resultado[0];
     },
+
     create: async (nome, email, materia) => {
-        const result = await db.query(
-            'INSERT INTO professor (nome, email, materia) VALUES ($1, $2, $3) RETURNING *',
-            [nome, email, materia]
-        );
-        return result.rows[0];
+        const query = 'INSERT INTO professor (nome, email, materia) VALUES (?, ?, ?)';
+        const resultado = await db.query(query, [nome, email, materia]);
+        
+        const info = Array.isArray(resultado) ? resultado[0] : resultado;
+        const novoId = info.insertId;
+
+        const busca = await db.query('SELECT * FROM professor WHERE id = ?', [novoId]);
+        if (Array.isArray(busca[0])) return busca[0][0];
+        return busca[0];
     }
 };
+
 module.exports = ProfessorModel;

@@ -1,7 +1,9 @@
 ### Configurações Globais (Variáveis)
 @baseUrl = http://localhost:3000/api
 
+# ==========================================
 # TESTE DO PROFESSOR
+# ==========================================
 
 ### Todos os Professores
 GET {{baseUrl}}/professores
@@ -15,22 +17,22 @@ Content-Type: application/json
 
 ###
 
-### Cadastrar  Professor
+### Cadastrar Professor
 POST {{baseUrl}}/professores
 Content-Type: application/json
 
 {
-    "nome": "Ada Lovelace",
-    "email": "ada.lovelace@escola.com",
-    "materia": "Programação Orientada a Objetos"
+    "nome": "Antonio Alves",
+    "email": "a.alves@escola.com",
+    "materia": "Educação Financeira"
 }
 
-
+# ==========================================
 # TESTES DE AGENDAMENTO
-
+# ==========================================
 
 ### Criar Agendamento 
-# Reserva o Laboratório (sala_id: 1) para o turno da MANHÃ
+# Reserva o Laboratório (sala_id: 1) enviando os parâmetros exigidos pelo Service
 POST {{baseUrl}}/agendamentos
 Content-Type: application/json
 
@@ -39,14 +41,13 @@ Content-Type: application/json
   "professor_id": 1,
   "turma_id": 1,
   "admin_id": 1,
-  "data": "2026-06-15",
-  "turno": "MANHA"
+  "horario_inicio": "2026-06-15 08:00:00",
+  "horario_fim": "2026-06-15 11:40:00"
 }
 
 ###
 
 ### Teste do Agendamento Duplicado
-
 POST {{baseUrl}}/agendamentos
 Content-Type: application/json
 
@@ -62,27 +63,27 @@ Content-Type: application/json
 ###
 
 ### Teste de Outro Turno
-
 POST {{baseUrl}}/agendamentos
 Content-Type: application/json
 
 {
   "sala_id": 1,
-  "professor_id": 2,
-  "turma_id": 2,
+  "professor_id": 1,
+  "turma_id": 1,
   "admin_id": 1,
-  "data": "2026-06-15",
-  "turno": "TARDE"
+  "horario_inicio": "2026-06-15 13:15:00",
+  "horario_fim": "2026-06-15 18:30:00"
 }
 
 ###
 
 ### Listar os Agendamentos
-
 GET {{baseUrl}}/agendamentos
 Content-Type: application/json
 
+# ==========================================
 # TESTES SALA
+# ==========================================
 
 ### Todas as Salas
 GET {{baseUrl}}/salas
@@ -104,7 +105,9 @@ Content-Type: application/json
     "identificacao": "Laboratório de Química 02"
 }
 
+# ==========================================
 # TESTES DE TURMA
+# ==========================================
 
 ### Todas as Turmas
 GET {{baseUrl}}/turmas
@@ -126,7 +129,9 @@ Content-Type: application/json
     "identificacao": "14 D"
 }
 
+# ==========================================
 # TESTES DO ADMIN
+# ==========================================
 
 ### Todos os Administradores
 GET {{baseUrl}}/admins
@@ -145,5 +150,5 @@ POST {{baseUrl}}/admins
 Content-Type: application/json
 
 {
-    "nome": "Coordenadora Grace"
+    "nome": "Coordenadora Maria Medeiros"
 }

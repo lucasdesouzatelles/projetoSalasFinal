@@ -1,10 +1,11 @@
 const express = require('express');
+const app = express();
 const professorRoute = require('./routes/professorRoute');
 const agendamentoRoute = require('./routes/agendamentoRoute');
 const salaRoute = require('./routes/salaRoute');
 const turmaRoute = require('./routes/turmaRoute');
 const adminRoute = require('./routes/adminRoute');
-const app = express();
+
 
 app.use(express.json());
 
